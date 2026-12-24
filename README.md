@@ -23,6 +23,16 @@ Replay the same two fill IDs and the gross cost stays $400.20.
 | cancelled | One unit is cancelled | 4 | 0 | 1 | 400.20 | 100.05 |
 | unfilled | All five units are cancelled | 0 | 0 | 5 | 0.00 | null |
 
+## How should a trading bot handle a corrected fee after a reconnect?
+
+This separate synthetic example assumes an API that documents confirmed, versioned fee
+totals per fill. Two of five units fill at $100.00. Version 2 replaces the original $0.03
+fee with $0.02. Apply the **−$0.01** change once. A duplicate and a late copy of version 1
+leave the fee at $0.02, gross cost at $200.00 and VWAP at $100.00. If the same version
+reports conflicting totals, keep the recorded fee and reconcile.
+
+Run the [offline example](scripts/fee_correction.py) with `python3 scripts/fee_correction.py`.
+
 ## Use with an AI agent
 
 ```sh
